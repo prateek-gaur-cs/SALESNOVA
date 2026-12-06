@@ -1052,7 +1052,11 @@ async function startServer() {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`\n  SALESNOVA server is running:`);
     console.log(`  ➜  Local:   http://localhost:${PORT}`);
-    console.log(`  ➜  Network: http://0.0.0.0:${PORT}\n`);
+    console.log(`  ➜  Network: http://0.0.0.0:${PORT}`);
+    if (!process.env.SQL_HOST) {
+      console.log(`  ℹ  Local tip: Copy .env.example to .env and set SQL_HOST, SQL_DB_NAME, SQL_USER, SQL_PASSWORD for PostgreSQL.`);
+    }
+    console.log('');
   });
 }
 
