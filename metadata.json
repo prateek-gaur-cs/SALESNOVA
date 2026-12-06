@@ -1,0 +1,8 @@
+{
+  "name": "SALESNOVA",
+  "description": "Smart E-Commerce Business Intelligence & Sales Analytics Platform — Turn Your Sales Data Into Smarter Business Decisions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
