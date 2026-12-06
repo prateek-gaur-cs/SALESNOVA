@@ -4,9 +4,12 @@ import type { CleaningAction, DataQualityReport } from '../types/salesnova.ts';
 
 const PYTHON_SCRIPT = path.resolve(process.cwd(), 'python', 'analytics_engine.py');
 
-function runPythonEngine<T>(payload: Record<string, unknown>): Promise<T> {
+function runWithExecutable<T>(
+  executable: string,
+  payload: Record<string, unknown>
+): Promise<T> {
   return new Promise((resolve, reject) => {
-    const proc = spawn('python3', [PYTHON_SCRIPT], {
+    const proc = spawn(executable, [PYTHON_SCRIPT], {
       stdio: ['pipe', 'pipe', 'pipe'],
       shell: false,
     });
@@ -28,7 +31,7 @@ function runPythonEngine<T>(payload: Record<string, unknown>): Promise<T> {
 
     proc.on('error', (err) => {
       clearTimeout(timer);
-      reject(new Error(`Failed to invoke Python engine: ${err.message}`));
+      reject(err);
     });
 
     proc.on('close', (code) => {
@@ -47,6 +50,32 @@ function runPythonEngine<T>(payload: Record<string, unknown>): Promise<T> {
     proc.stdin.write(JSON.stringify(payload));
     proc.stdin.end();
   });
+}
+
+async function runPythonEngine<T>(payload: Record<string, unknown>): Promise<T> {
+  const candidates =
+    process.platform === 'win32' ? ['python', 'py', 'python3'] : ['python3', 'python'];
+  let lastError: unknown;
+  for (const bin of candidates) {
+    try {
+      return await runWithExecutable<T>(bin, payload);
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException)?.code;
+      const msg = err instanceof Error ? err.message : '';
+      lastError = err;
+      if (
+        code === 'ENOENT' ||
+        msg.includes('exited with code 9009') ||
+        msg.includes('Microsoft Store')
+      ) {
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw new Error(
+    `Failed to invoke Python engine: ${lastError instanceof Error ? lastError.message : 'Python not found in PATH'}`
+  );
 }
 
 export async function profileDatasetPython(

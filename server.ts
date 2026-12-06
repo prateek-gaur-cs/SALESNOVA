@@ -1,9 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
-import dotenv from 'dotenv';
 import Papa from 'papaparse';
 import ExcelJS from 'exceljs';
 import { and, desc, eq } from 'drizzle-orm';
@@ -30,10 +30,8 @@ import { generateSampleEcommerceDataset } from './src/server/sample-dataset.ts';
 import { executeScopedAnalyticsSql, SQL_PRESETS } from './src/server/sql-service.ts';
 import type { AnalyticsFilters, BusinessProfile } from './src/types/salesnova.ts';
 
-dotenv.config();
-
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '25mb' }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
@@ -1052,7 +1050,9 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SALESNOVA server running on http://0.0.0.0:${PORT}`);
+    console.log(`\n  SALESNOVA server is running:`);
+    console.log(`  ➜  Local:   http://localhost:${PORT}`);
+    console.log(`  ➜  Network: http://0.0.0.0:${PORT}\n`);
   });
 }
 

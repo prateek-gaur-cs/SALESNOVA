@@ -3,6 +3,7 @@
   "appId": "1:537208963685:web:d269d7d6e8e434cb483c8c",
   "apiKey": "AIzaSyA0iIoCM63-sEUMDz9WNejEcebQaMFie_Y",
   "authDomain": "mindful-odyssey-sdrm3.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-salesnova-2c8107fa-9d10-475a-bd74-ecee0b8f8bb3",
   "storageBucket": "mindful-odyssey-sdrm3.firebasestorage.app",
   "messagingSenderId": "537208963685",
   "measurementId": "",
